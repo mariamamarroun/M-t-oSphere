@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Weather Dashboard</title>
+
+  <style>
+    /* Fond animé en dégradé */
+    body {
+      background: linear-gradient(-45deg, #1e293b, #0f172a, #1e40af, #3b82f6);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .fade-in { animation: fadeIn 1s ease-in-out forwards; }
+    .float { animation: float 3s ease-in-out infinite; }
+
+    /* Glass effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <div class="flex flex-col md:flex-row w-full max-w-6xl glass-card fade-in p-6">
+    
+    <!-- Left Section -->
+    <div class="lefto md:w-1/2 p-6 text-white">
+      <input id="cityInput" type="text" class="py-3 px-4 w-72 mb-5 rounded-xl bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:border-blue-400 focus:ring-2 focus:ring-blue-500" placeholder="Enter a city">
+
+      <div class="cityname font-bold text-3xl">Sydney</div>
+      <div class="dato text-sm text-gray-300">Thursday 10 May 2020</div>
+
+      <div class="mt-8 flex justify-center">
+        <img class="icon1 float drop-shadow-lg" style="max-width: 120px;" alt="Weather Icon">
+      </div>
+
+      <div class="flex flex-row items-center justify-center mt-6">
+        <div class="wet font-extrabold text-7xl text-blue-400">24°</div>
+        <div class="flex flex-col items-center ml-8">
+          <div class="clo text-lg font-medium">Cloudy</div>
+          <div class="mt-2 text-gray-300">⬆ <span class="minw">28°C</span></div>
+          <div class="text-gray-300">⬇ <span class="maxw">20°C</span></div>
+        </div>
+      </div>
+
+      <div class="flex justify-around mt-10 text-gray-200">
+        <div class="flex flex-col items-center">
+          <div class="font-medium text-sm">Wind</div>
+          <div class="wind text-sm">9k/h</div>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="font-medium text-sm">Humidity</div>
+          <div class="hu text-sm">68%</div>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="font-medium text-sm">Visibility</div>
+          <div class="vis text-sm">10km</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Section -->
+    <div class="righto md:w-1/2 mt-6 md:mt-0 p-6 text-white">
+      <div class="container1 bg-white/10 rounded-xl p-4 shadow-md">
+        <canvas id="myChart" class="fade-in"></canvas>
+      </div>
+      <div class="divider mt-8 text-center">
+        <span class="uppercase text-gray-300 tracking-wider text-sm">Forecast</span>
+      </div>
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4" id="forecast">
+        <!-- Exemple de forecast card -->
+        <div class="bg-white/20 p-4 rounded-xl text-center hover:bg-white/30 transition">
+          <div class="text-lg font-semibold">Fri</div>
+          <img src="https://cdn-icons-png.flaticon.com/512/1163/1163661.png" class="w-12 mx-auto mt-2 float">
+          <div class="mt-2 text-blue-300 font-bold">22°C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="javas.js"></script>
+</body>
+</html>
